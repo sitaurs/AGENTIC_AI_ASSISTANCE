@@ -1,0 +1,90 @@
+# ============================================================
+# JARVIS OS - Git Ignore
+# ============================================================
+
+# ======== SENSITIVE FILES - NEVER PUSH ========
+# API Keys & Credentials
+config.py
+api.txt
+*.key
+*.pem
+.env
+.env.*
+
+# ======== DATABASE ========
+database/
+*.db
+*.sqlite
+*.sqlite3
+chroma*/
+
+# ======== PYTHON ========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ======== VIRTUAL ENVIRONMENT ========
+venv/
+.venv/
+ENV/
+env/
+.conda/
+
+# ======== IDE ========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ======== TEMPORARY FILES ========
+*.tmp
+*.temp
+*.log
+*.bak
+*.cache
+
+# ======== AUDIO FILES ========
+*.mp3
+*.wav
+*.ogg
+*.flac
+
+# ======== IMAGES (generated) ========
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+!assets/**/*.png
+!assets/**/*.jpg
+!assets/**/*.ico
+
+# ======== OS SPECIFIC ========
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ======== MISC ========
+*.pid
+*.seed
+*.pid.lock
+reminders.json
+contacts.json

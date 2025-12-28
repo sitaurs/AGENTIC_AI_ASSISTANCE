@@ -1,0 +1,43 @@
+# ============================================================
+# JARVIS OS - Requirements
+# All dependencies for the project
+# ============================================================
+
+# ============ BRAIN (LLM & Vision) ============
+google-genai>=1.0.0
+
+# ============ MEMORY (RAG) ============
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# ============ VISION ============
+pyautogui>=0.9.54
+Pillow>=10.0.0
+
+# ============ EARS (STT) ============
+groq>=0.4.0
+# silero-vad akan diinstall via torch
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# ============ MOUTH (TTS) ============
+edge-tts>=6.1.0
+
+# ============ GUI ============
+PyQt6>=6.6.0
+
+# ============ TOOLS & UTILITIES ============
+thefuzz>=0.22.0
+python-Levenshtein>=0.25.0
+requests>=2.31.0
+AppOpener>=1.7
+duckduckgo-search>=4.0.0
+
+# ============ AUDIO ============
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# ============ UTILITIES ============
+python-dotenv>=1.0.0
+colorama>=0.4.6

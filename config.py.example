@@ -1,0 +1,134 @@
+# ============================================================
+# JARVIS OS - Configuration File
+# The Vault - All credentials and settings
+# ============================================================
+
+"""
+IMPORTANT:
+- Copy file ini ke config.py
+- Isi API Keys dengan milik Anda sendiri
+- Jangan commit config.py ke git (sudah di .gitignore)
+- API Keys bersifat rahasia
+"""
+
+# ============ GEMINI API KEYS ============
+# Minimal 10 key untuk rotasi unlimited
+# Model: gemini-3-flash-preview (atau gemini-3-flash saat stable)
+# Dapatkan API key di: https://aistudio.google.com/apikey
+GEMINI_KEYS = [
+    "YOUR_GEMINI_API_KEY_1",  # Key 1
+    "YOUR_GEMINI_API_KEY_2",  # Key 2
+    "YOUR_GEMINI_API_KEY_3",  # Key 3
+    # Tambahkan lebih banyak key untuk rotasi...
+]
+
+# ============ GROQ API KEYS ============
+# Untuk STT (Whisper)
+# Dapatkan API key di: https://console.groq.com/keys
+GROQ_KEYS = [
+    "YOUR_GROQ_API_KEY_1",  # Key 1
+    "YOUR_GROQ_API_KEY_2",  # Key 2
+]
+
+# ============ MODEL CONFIGURATION ============
+# Gemini model - flexible untuk perubahan di masa depan
+GEMINI_MODEL_NAME = "gemini-3-flash-preview"  # Ganti ke "gemini-3-flash" saat stable
+
+# Groq STT model
+GROQ_STT_MODEL = "whisper-large-v3"
+
+# Thinking level untuk Gemini 3 (low/medium/high)
+# low = faster, high = more reasoning depth
+GEMINI_THINKING_LEVEL = "low"
+
+# ============ TTS CONFIGURATION ============
+# Edge-TTS Voice Options:
+# - id-ID-ArdiNeural (Male, natural)
+# - id-ID-GadisNeural (Female, natural)
+TTS_VOICE = "id-ID-ArdiNeural"
+TTS_RATE = "+0%"  # Speed adjustment (-50% to +100%)
+TTS_VOLUME = "+0%"  # Volume adjustment (-50% to +50%)
+
+# ============ WHATSAPP (GOWA) ============
+WHATSAPP_API_URL = "http://YOUR_VPS_IP"  # Your VPS IP with Go-WA API
+WHATSAPP_API_USER = "your_username"
+WHATSAPP_API_PASS = "your_password"
+WHATSAPP_DEVICE_ID = ""  # Will be set after login
+
+# ============ PATHS ============
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CHROMADB_PATH = os.path.join(BASE_DIR, "database")
+CONTACTS_PATH = os.path.join(BASE_DIR, "contacts.json")
+ASSETS_PATH = os.path.join(BASE_DIR, "assets")
+SOUNDS_PATH = os.path.join(ASSETS_PATH, "sounds")
+ICONS_PATH = os.path.join(ASSETS_PATH, "icons")
+
+# ============ MEMORY SETTINGS ============
+# Sliding window untuk chat history (short-term memory)
+HISTORY_MAX_TURNS = 15
+
+# Embedding model untuk ChromaDB
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+
+# ============ FILE SEARCH SETTINGS ============
+# Fuzzy search threshold (0-100, higher = stricter match)
+FUZZY_THRESHOLD = 70
+
+# Prioritas folder untuk pencarian file
+# {username} akan diganti dengan username Windows
+import getpass
+USERNAME = getpass.getuser()
+SEARCH_PRIORITY_FOLDERS = [
+    rf"C:\Users\{USERNAME}\Downloads",
+    rf"C:\Users\{USERNAME}\Documents",
+    rf"C:\Users\{USERNAME}\Desktop",
+    r"D:\\",
+]
+
+# ============ VISION SETTINGS ============
+# Maximum width untuk screenshot (hemat token)
+VISION_MAX_WIDTH = 1280
+
+# Keywords yang trigger vision mode
+VISION_TRIGGERS = [
+    "lihat", "layar", "screen", "error", "apa ini",
+    "jelaskan ini", "baca ini", "analisa ini", "look"
+]
+
+# ============ MEMORY TRIGGERS ============
+# Keywords yang trigger penyimpanan ke long-term memory
+MEMORY_STORE_TRIGGERS = [
+    "ingat", "simpan", "saya suka", "saya tidak suka",
+    "remember", "save", "favorit", "preferensi"
+]
+
+# ============ VAD SETTINGS ============
+# Voice Activity Detection (Silero VAD)
+VAD_THRESHOLD = 0.15  # Speech detection sensitivity (Lowered for better detection)
+VAD_MIN_SILENCE_MS = 1500  # Minimum silence to consider end of speech (increased for slow speakers)
+VAD_SPEECH_PAD_MS = 500  # Padding around speech (increased)
+
+# ============ GUI SETTINGS ============
+# Window dimensions
+WINDOW_WIDTH = 900
+WINDOW_HEIGHT = 650
+
+# Colors (Neon Cyan theme)
+COLOR_BACKGROUND = "#121212"
+COLOR_PRIMARY = "#00FFFF"  # Cyan Neon
+COLOR_SECONDARY = "#00A8FF"  # Electric Blue
+COLOR_ERROR = "#FF3333"  # Red Glow
+COLOR_SUCCESS = "#00FF88"  # Green Glow
+COLOR_TEXT = "#FFFFFF"
+COLOR_TEXT_DIM = "#CCCCCC"
+
+# Font
+FONT_FAMILY = "Consolas"  # atau "JetBrains Mono", "Roboto Mono"
+FONT_SIZE_NORMAL = 12
+FONT_SIZE_LARGE = 16
+FONT_SIZE_SMALL = 10
+
+# ============ DEBUG SETTINGS ============
+DEBUG_MODE = True  # Set False untuk production
+LOG_LEVEL = "DEBUG"  # DEBUG, INFO, WARNING, ERROR
